@@ -2,7 +2,7 @@
 
 POP3-Anfragen anhand von Betreff-Triggern bearbeiten und per SMTP beantworten.
 
-**Version:** 1.0.4  
+**Version:** 1.0.5  
 **System:** Debian 13 (trixie), Python 3, systemd, debconf  
 **Status:** Quellcode aus dem zuletzt getesteten Debian-Paket rekonstruiert; auf GitHub veröffentlicht, nicht live getestet.
 
@@ -15,18 +15,18 @@ POP3-Anfragen anhand von Betreff-Triggern bearbeiten und per SMTP beantworten.
 
 ## Download und Installation
 
-Fertiges Paket: [keygen-mail_1.0.4_all.deb](https://github.com/arminmoradi96/keygen-mail/releases/download/v1.0.4/keygen-mail_1.0.4_all.deb) aus dem [Release v1.0.4](https://github.com/arminmoradi96/keygen-mail/releases/tag/v1.0.4). Alle Versionen: [Releases](https://github.com/arminmoradi96/keygen-mail/releases).
+Fertiges Paket: [keygen-mail_1.0.5_all.deb](https://github.com/arminmoradi96/keygen-mail/releases/download/v1.0.5/keygen-mail_1.0.5_all.deb) aus dem [Release v1.0.5](https://github.com/arminmoradi96/keygen-mail/releases/tag/v1.0.5). Alle Versionen: [Releases](https://github.com/arminmoradi96/keygen-mail/releases).
 
 ```bash
-wget https://github.com/arminmoradi96/keygen-mail/releases/download/v1.0.4/keygen-mail_1.0.4_all.deb
-sudo apt install ./keygen-mail_1.0.4_all.deb
+wget https://github.com/arminmoradi96/keygen-mail/releases/download/v1.0.5/keygen-mail_1.0.5_all.deb
+sudo apt install ./keygen-mail_1.0.5_all.deb
 ```
 
 ## Paket bauen
 
 ```bash
 bash build-deb.sh
-sudo apt install ./dist/keygen-mail_1.0.4_all.deb
+sudo apt install ./dist/keygen-mail_1.0.5_all.deb
 ```
 
 Zum erneuten Einrichten:
@@ -48,7 +48,7 @@ sudo journalctl -u keygen.service -n 50 --no-pager -l
 - Automatische Nachrichten (Unzustellbarkeitsmeldungen, Abwesenheitsnotizen, Mailinglisten, eigene Adresse) werden ohne Antwort gelöscht. Antworten tragen `Auto-Submitted: auto-replied`. Das verhindert Mailschleifen.
 - Optional: erlaubte Absender in `/etc/keygen-mail/allowed_senders.txt` eintragen (eine Adresse oder `@domain` pro Zeile; leer = alle erlaubt).
 - Serverzertifikate werden bei POP3 und STARTTLS geprüft.
-- Der Dienst läuft als eigener Systembenutzer `keygen-mail`, nicht als root. Das UMSKT-Programm muss für diesen Benutzer ausführbar sein.
+- Der Dienst läuft als eigener Systembenutzer `keygen-mail`, nicht als root. Das UMSKT-Programm und die Antwortdateien müssen für diesen Benutzer ausführbar bzw. lesbar sein. Deshalb nicht in `/home` ablegen (dort hat der Dienst keinen Zugriff), sondern z. B. UMSKT unter `/usr/local/bin/umskt` und Texte unter `/etc/keygen-mail/`.
 
 ## Zweck und rechtlicher Hinweis
 

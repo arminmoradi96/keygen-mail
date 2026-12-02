@@ -41,5 +41,18 @@ PYCONFIG
  db_stop
  systemctl daemon-reload >/dev/null 2>&1 || true
  systemctl enable --now keygen.timer >/dev/null 2>&1 || true
+ # Warn if the service user cannot reach UMSKT or a reply file (e.g. files under /home).
+ if [ -n "$KEYGEN_umskt_path" ] && ! runuser -u keygen-mail -- test -x "$KEYGEN_umskt_path" 2>/dev/null; then
+  echo "WARNUNG/WARNING: $KEYGEN_umskt_path ist fuer den Benutzer keygen-mail nicht ausfuehrbar / is not executable by user keygen-mail." >&2
+  echo "  Tipp/Hint: nach /usr/local/bin/umskt kopieren, dann: sudo dpkg-reconfigure keygen-mail" >&2
+ fi
+ if [ -f /etc/keygen-mail/triggers.txt ]; then
+  sed -n 's/^[^#;][^;]*;[[:space:]]*[Ff][Ii][Ll][Ee][[:space:]]*;[^;]*;[[:space:]]*\([^;]*[^;[:space:]]\).*/\1/p' /etc/keygen-mail/triggers.txt |
+  while IFS= read -r file; do
+   if ! runuser -u keygen-mail -- test -r "$file" 2>/dev/null; then
+    echo "WARNUNG/WARNING: $file (triggers.txt) ist fuer keygen-mail nicht lesbar / is not readable by keygen-mail; Tipp/Hint: nach /etc/keygen-mail/ kopieren." >&2
+   fi
+  done
+ fi
 fi
 exit 0

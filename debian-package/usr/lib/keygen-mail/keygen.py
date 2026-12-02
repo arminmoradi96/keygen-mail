@@ -16,7 +16,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
 
-VERSION = '1.0.4'
+VERSION = '1.0.5'
 CONFIG = '/etc/keygen-mail/config.ini'
 TRIGGERS = '/etc/keygen-mail/triggers.txt'
 DEFAULT_FILE = '/etc/keygen-mail/kommandos.txt'
@@ -83,6 +83,14 @@ def automatic_reason(msg, sender, own_address):
     return None
 
 
+def access_hint(path, action, target):
+    """Explain a permission error: the service user cannot reach the file."""
+    hint = f'Permission denied: cannot {action} {path} as service user keygen-mail.'
+    if path.startswith('/home/') or path.startswith('/root/'):
+        hint += ' Home directories are not accessible to the service;'
+    return hint + f' copy the file to {target} and update the path.'
+
+
 def resolve_action(subject, triggers, umskt):
     for trigger, mode, param_b, target in triggers:
         if trigger not in subject.lower():
@@ -139,12 +147,22 @@ def handle_message(cfg, msg, triggers, allowed):
     subject = one_line(msg.get('Subject', ''))
     mode, value = resolve_action(subject, triggers, cfg['umskt']['path'])
     if mode == 'cmd':
-        res = subprocess.run(value, capture_output=True, text=True, errors='replace', timeout=120)
+        try:
+            res = subprocess.run(value, capture_output=True, text=True, errors='replace', timeout=120)
+        except FileNotFoundError:
+            raise RuntimeError(f'UMSKT not found: {value[0]} (check [umskt] path in {CONFIG})') from None
+        except PermissionError:
+            raise RuntimeError(access_hint(value[0], 'run', '/usr/local/bin/umskt')) from None
         content = res.stdout + '\n' + res.stderr
         if res.returncode:
             raise RuntimeError('UMSKT failed: ' + content.strip())
     else:
-        content = Path(value).read_text(encoding='utf-8')
+        try:
+            content = Path(value).read_text(encoding='utf-8')
+        except FileNotFoundError:
+            raise RuntimeError(f'Reply file not found: {value} (check {TRIGGERS})') from None
+        except PermissionError:
+            raise RuntimeError(access_hint(value, 'read', '/etc/keygen-mail/')) from None
     log.info('Replying to %s', recipient)
     return build_reply(cfg, msg, recipient, subject, content)
 

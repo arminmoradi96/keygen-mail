@@ -1,7 +1,7 @@
 Keygen-Mail Debian package
 ==========================
 
-Install:      sudo apt install ./keygen-mail_1.0.4_all.deb
+Install:      sudo apt install ./keygen-mail_1.0.5_all.deb
 Reconfigure:  sudo dpkg-reconfigure keygen-mail
 Configuration: /etc/keygen-mail/config.ini (mode 0640, root:keygen-mail)
 Triggers:     /etc/keygen-mail/triggers.txt
@@ -16,7 +16,9 @@ deleted only after the reply was delivered. Automatic messages (bounces,
 out-of-office replies, mailing lists) are deleted without reply.
 
 The service runs as the system user "keygen-mail". The UMSKT executable
-must be executable by that user. Server certificates are verified for
+must be executable by that user. Do not keep it (or reply files)
+under /home: the service cannot access home directories. Use e.g.
+/usr/local/bin/umskt and /etc/keygen-mail/. Server certificates are verified for
 POP3 and STARTTLS.
 
 When migrating from the earlier setup.sh, back up and remove its
