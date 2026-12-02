@@ -1,6 +1,35 @@
 #!/bin/sh
 set -e
 . /usr/share/debconf/confmodule
+# Keep the installed configuration authoritative: load its current values
+# into debconf before asking, so that upgrades never overwrite them with
+# stale debconf answers and dpkg-reconfigure offers them as defaults.
+# Passwords are not loaded; a blank password keeps the existing one.
+if [ -r /etc/keygen-mail/config.ini ] && command -v python3 >/dev/null 2>&1; then
+  eval "$(python3 - <<'PYLOAD'
+import shlex
+def emit(key, value):
+    if value is not None and '\n' not in value:
+        print('db_set keygen-mail/' + key + ' ' + shlex.quote(value) + ' || true')
+import configparser
+c = configparser.ConfigParser(interpolation=None)
+c.read('/etc/keygen-mail/config.ini', encoding='utf-8')
+g = lambda s, k: c.get(s, k, fallback=None)
+lang = g('general', 'language')
+emit('language', {'de': 'Deutsch', 'en': 'English'}.get(lang) if lang else None)
+emit('sender_name', g('general', 'sender_name'))
+emit('umskt_path', g('umskt', 'path'))
+emit('pop_host', g('pop3', 'server'))
+emit('pop_port', g('pop3', 'port'))
+emit('pop_user', g('pop3', 'username'))
+emit('smtp_host', g('smtp', 'server'))
+emit('smtp_port', g('smtp', 'port'))
+emit('smtp_user', g('smtp', 'username'))
+tls = g('smtp', 'starttls')
+emit('starttls', None if tls is None else ('true' if tls == 'yes' else 'false'))
+PYLOAD
+)" || true
+fi
 for field in language umskt_path pop_host pop_port pop_user pop_pass smtp_host smtp_port smtp_user smtp_pass sender_name starttls; do
   db_input high "keygen-mail/$field" || true
   db_go || true

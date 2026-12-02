@@ -16,7 +16,7 @@ from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
 
-VERSION = '1.0.5'
+VERSION = '1.0.6'
 CONFIG = '/etc/keygen-mail/config.ini'
 TRIGGERS = '/etc/keygen-mail/triggers.txt'
 DEFAULT_FILE = '/etc/keygen-mail/kommandos.txt'

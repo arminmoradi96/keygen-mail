@@ -1,7 +1,7 @@
 Keygen-Mail Debian package
 ==========================
 
-Install:      sudo apt install ./keygen-mail_1.0.5_all.deb
+Install:      sudo apt install ./keygen-mail_1.0.6_all.deb
 Reconfigure:  sudo dpkg-reconfigure keygen-mail
 Configuration: /etc/keygen-mail/config.ini (mode 0640, root:keygen-mail)
 Triggers:     /etc/keygen-mail/triggers.txt

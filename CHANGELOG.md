@@ -1,5 +1,9 @@
 # Änderungen / Changelog
 
+## 1.0.6
+
+- Fehler behoben: Ein Update hat die vorhandene Konfiguration mit veralteten, in debconf gespeicherten Werten überschrieben (z. B. falscher SMTP-Benutzer oder falsches Passwort). Jetzt werden vor jedem Update und bei `dpkg-reconfigure` die Werte aus der installierten Konfigurationsdatei übernommen. Die Datei auf dem Server gilt damit immer; `dpkg-reconfigure` zeigt die aktuellen Werte als Vorschlag. Passwörter werden nicht in debconf gespeichert; ein leeres Passwortfeld behält das vorhandene.
+
 ## 1.0.5
 
 - Klare Fehlermeldung im Log, wenn der Dienstbenutzer das UMSKT-Programm oder eine Antwortdatei nicht erreichen kann (z. B. weil es unter `/home` liegt), mit Lösungshinweis statt nur „Permission denied“.
