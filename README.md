@@ -4,7 +4,7 @@ POP3-Anfragen anhand von Betreff-Triggern bearbeiten und per SMTP beantworten.
 
 **Version:** 1.0.4  
 **System:** Debian 13 (trixie), Python 3, systemd, debconf  
-**Status:** Quellcode aus dem zuletzt getesteten Debian-Paket rekonstruiert; GitHub-Veröffentlichung vorbereitet, nicht live getestet.
+**Status:** Quellcode aus dem zuletzt getesteten Debian-Paket rekonstruiert; auf GitHub veröffentlicht, nicht live getestet.
 
 ## Funktionen
 
@@ -12,6 +12,15 @@ POP3-Anfragen anhand von Betreff-Triggern bearbeiten und per SMTP beantworten.
 - `Date`- und `Message-ID`-Header sowie konfigurierbarer Absendername
 - Automatisierung über `keygen.timer` und `keygen.service`
 - Konfiguration über Debian debconf (`dpkg-reconfigure keygen-mail`)
+
+## Download und Installation
+
+Fertiges Paket: [keygen-mail_1.0.4_all.deb](https://github.com/arminmoradi96/keygen-mail/releases/download/v1.0.4/keygen-mail_1.0.4_all.deb) aus dem [Release v1.0.4](https://github.com/arminmoradi96/keygen-mail/releases/tag/v1.0.4). Alle Versionen: [Releases](https://github.com/arminmoradi96/keygen-mail/releases).
+
+```bash
+wget https://github.com/arminmoradi96/keygen-mail/releases/download/v1.0.4/keygen-mail_1.0.4_all.deb
+sudo apt install ./keygen-mail_1.0.4_all.deb
+```
 
 ## Paket bauen
 
