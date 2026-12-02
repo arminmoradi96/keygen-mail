@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+. /usr/share/debconf/confmodule
+for field in language umskt_path pop_host pop_port pop_user pop_pass smtp_host smtp_port smtp_user smtp_pass sender_name starttls; do
+  db_input high "keygen-mail/$field" || true
+  db_go || true
+done
+db_stop

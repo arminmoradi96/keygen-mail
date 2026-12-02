@@ -1,0 +1,11 @@
+Package: keygen-mail
+Version: 1.0.4
+Section: mail
+Priority: optional
+Architecture: all
+Maintainer: arminmoradi96 <arminmoradi96@users.noreply.github.com>
+Depends: python3, debconf (>= 1.5), systemd, adduser
+Description: Mail-based trigger processor for UMSKT and text replies
+ POP3 mail processor with configurable triggers and SMTP responses.
+ Replies only to permitted senders and never to automatic messages
+ (bounces, out-of-office replies), to prevent mail loops.

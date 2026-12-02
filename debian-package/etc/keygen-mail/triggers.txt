@@ -1,0 +1,5 @@
+# trigger;mode;param_b;param_c_or_path
+# Beispiel fuer eigene lokale Datei:
+# hilfe;file;;/etc/keygen-mail/kommandos.txt
+# Beispiel fuer UMSKT-Aufruf (nur mit eigenen, geprueften Werten aktivieren):
+# beispiel;umskt;XX;YYY

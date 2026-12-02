@@ -1,0 +1,45 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+ . /usr/share/debconf/confmodule
+ umask 077
+ if ! getent group keygen-mail >/dev/null; then addgroup --system keygen-mail >/dev/null; fi
+ if ! getent passwd keygen-mail >/dev/null; then
+  adduser --system --ingroup keygen-mail --home /nonexistent --no-create-home keygen-mail >/dev/null
+ fi
+ mkdir -p /etc/keygen-mail
+ tmp=$(mktemp /etc/keygen-mail/config.ini.XXXXXX)
+ export KEYGEN_CONFIG_TARGET="$tmp"
+ # Reconfiguration retains existing passwords if the password prompt is left blank.
+ for field in language umskt_path pop_host pop_port pop_user pop_pass smtp_host smtp_port smtp_user smtp_pass sender_name starttls; do
+  db_get "keygen-mail/$field"
+  export "KEYGEN_${field}=$RET"
+ done
+ /usr/bin/python3 - <<'PYCONFIG'
+import os, configparser
+v=lambda key: os.environ.get('KEYGEN_'+key,'')
+c=configparser.ConfigParser(interpolation=None)
+old=configparser.ConfigParser(interpolation=None)
+old.read('/etc/keygen-mail/config.ini',encoding='utf-8')
+for k,section in [('pop_pass','pop3'),('smtp_pass','smtp')]:
+ if not v(k): os.environ['KEYGEN_'+k]=old.get(section,'password',fallback='')
+c['general']={'language':'en' if v('language')=='English' else 'de','sender_name':v('sender_name')}
+c['umskt']={'path':v('umskt_path')}
+c['pop3']={'server':v('pop_host'),'port':v('pop_port'),'username':v('pop_user'),'password':v('pop_pass')}
+c['smtp']={'server':v('smtp_host'),'port':v('smtp_port'),'username':v('smtp_user'),'password':v('smtp_pass'),'starttls':'yes' if v('starttls')=='true' else 'no'}
+with open(os.environ['KEYGEN_CONFIG_TARGET'],'w',encoding='utf-8') as f:c.write(f)
+PYCONFIG
+ chown root:keygen-mail "$tmp"
+ chmod 640 "$tmp"
+ mv -f "$tmp" /etc/keygen-mail/config.ini
+ # The service runs as user keygen-mail and reads the configuration via its group.
+ chown root:keygen-mail /etc/keygen-mail
+ chmod 750 /etc/keygen-mail
+ # Avoid retaining secrets in debconf's persistent database.
+ db_set keygen-mail/pop_pass '' || true
+ db_set keygen-mail/smtp_pass '' || true
+ db_stop
+ systemctl daemon-reload >/dev/null 2>&1 || true
+ systemctl enable --now keygen.timer >/dev/null 2>&1 || true
+fi
+exit 0

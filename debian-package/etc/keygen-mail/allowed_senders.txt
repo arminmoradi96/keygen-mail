@@ -1,0 +1,5 @@
+# Erlaubte Absender, eine Angabe pro Zeile. Leer = alle Absender erlaubt.
+# Allowed senders, one per line. Empty = all senders are allowed.
+# Beispiele / Examples:
+# person@example.org
+# @example.org

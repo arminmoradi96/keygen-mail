@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+if [ "$1" = purge ]; then
+  rm -f /etc/keygen-mail/config.ini
+  rmdir /etc/keygen-mail 2>/dev/null || true
+  if command -v debconf-communicate >/dev/null 2>&1; then
+    printf 'PURGE\n' | debconf-communicate keygen-mail >/dev/null 2>&1 || true
+  fi
+fi
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+exit 0

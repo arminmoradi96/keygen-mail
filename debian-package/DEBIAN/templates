@@ -1,0 +1,66 @@
+Template: keygen-mail/language
+Type: select
+Choices: Deutsch, English
+Default: Deutsch
+Description: Setup language:
+Description-de.UTF-8: Sprache der Einrichtung:
+
+Template: keygen-mail/umskt_path
+Type: string
+Default: /usr/local/bin/umskt
+Description: Path to UMSKT executable:
+Description-de.UTF-8: Pfad zum UMSKT-Programm:
+
+Template: keygen-mail/pop_host
+Type: string
+Description: POP3 server:
+Description-de.UTF-8: POP3-Server:
+
+Template: keygen-mail/pop_port
+Type: string
+Default: 995
+Description: POP3 SSL port:
+Description-de.UTF-8: POP3-SSL-Port:
+
+Template: keygen-mail/pop_user
+Type: string
+Description: POP3 username:
+Description-de.UTF-8: POP3-Benutzername:
+
+Template: keygen-mail/pop_pass
+Type: password
+Description: POP3 password (leave blank to keep the existing one):
+Description-de.UTF-8: POP3-Passwort (leer lassen, um das vorhandene zu behalten):
+
+Template: keygen-mail/smtp_host
+Type: string
+Description: SMTP server:
+Description-de.UTF-8: SMTP-Server:
+
+Template: keygen-mail/smtp_port
+Type: string
+Default: 587
+Description: SMTP port:
+Description-de.UTF-8: SMTP-Port:
+
+Template: keygen-mail/smtp_user
+Type: string
+Description: SMTP username:
+Description-de.UTF-8: SMTP-Benutzername:
+
+Template: keygen-mail/smtp_pass
+Type: password
+Description: SMTP password (leave blank to keep the existing one):
+Description-de.UTF-8: SMTP-Passwort (leer lassen, um das vorhandene zu behalten):
+
+Template: keygen-mail/sender_name
+Type: string
+Default: Keygen-Mail
+Description: Sender display name:
+Description-de.UTF-8: Absendername:
+
+Template: keygen-mail/starttls
+Type: boolean
+Default: true
+Description: Use SMTP STARTTLS?:
+Description-de.UTF-8: SMTP STARTTLS verwenden?:
